@@ -29,7 +29,7 @@ fi
 
 sed -i -E \
   -e "/^[[:space:]]*nixpkgs\\.url = / s|(\"github:NixOS/nixpkgs/nixos-)[0-9]{2}\\.[0-9]{2}(\";)|\\1${new}\\2|" \
-  -e "/^[[:space:]]*nixvim = \\{/,/^[[:space:]]*\\};/ s|(^[[:space:]]*url = \"github:nix-community/nixvim/nixos-)[0-9]{2}\\.[0-9]{2}(\";)|\\1${new}\\2|" \
+  -e "/^[[:space:]]*nixvim = \\{/,/^[[:space:]]*\\};/ s@(^[[:space:]]*url = \"github:nix-community/nixvim/)(main|nixos-[0-9]{2}\\.[0-9]{2})(\";)@\\1nixos-${new}\\3@" \
   flake.nix
 
 echo "==> 更新 flake.lock"

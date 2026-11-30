@@ -6,6 +6,11 @@ let
   inherit (prev.stdenv.hostPlatform) system;
   multiverse = inputs.multiverse.multiverse.${system};
   nurPackages = import ../nur/overlay.nix final prev;
+  # These proprietary clients still link against GTK2 and Baidu needs gtkmm 2.4.
+  gtk2Pkgs = import inputs.nixpkgs-gtk2 {
+    inherit system;
+    config = { inherit (prev.config) allowUnfree; };
+  };
   # Exact versions avoid parsing the revision history required by fast.at.
   unstableVersions = {
     atuin = "18.23.0";
@@ -16,6 +21,9 @@ let
 in
 nurPackages
 // {
+  baidunetdisk = nurPackages.baidunetdisk.override { inherit (gtk2Pkgs) buildFHSEnv; };
+  dingtalk = nurPackages.dingtalk.override { inherit (gtk2Pkgs) buildFHSEnv; };
+
   qq = nurPackages.qq.override {
     # GUI launchers may not inherit NIXOS_OZONE_WL from the Wayland session.
     commandLineArgs = prev.lib.escapeShellArgs [

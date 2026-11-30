@@ -21,10 +21,10 @@
   programs.gamemode.enable = true;
 
   # sched_ext (CachyOS 内核支持): scx_lavd 是 Valve 为游戏负载做的调度器,
-  # 交互延迟/帧时间比 CFS/EEVDF 稳。不满意 `systemctl stop scx` 即回默认调度
-  services.scx = {
+  # 交互延迟/帧时间比 CFS/EEVDF 稳。不满意 `scxctl stop` 即回默认调度
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
   };
 
   # === Lutris (Wine 前端,跑 epic/gog/盗版以及 native Linux 游戏的启动器) ===

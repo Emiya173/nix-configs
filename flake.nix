@@ -7,7 +7,8 @@
     # 主包源走 stable。升 release 用 ./scripts/bump-release.sh <新版本>,
     # 会一把改掉这里 + nixvim nixos-* 并更新 lock
     # (flake input url 必须是字面量,版本号没法在 Nix 层单点定义)
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-gtk2.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     # Selected unstable binaries come from the pinned store-path index.
     multiverse.url = "github:fzakaria/nixpkgs-multiverse";
@@ -37,7 +38,8 @@
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      # 上游发布 nixos-26.11 分支后，可重新运行 bump-release.sh 26.11。
+      url = "github:nix-community/nixvim/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

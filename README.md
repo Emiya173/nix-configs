@@ -2,7 +2,9 @@
 
 使用 Flake、NixOS 模块、nix-wrapper-modules 和 Hjem 管理私人电脑与工作机，统一 **Umbriel + Noctalia Shell** 桌面、中文输入、终端和开发工具，并按主机选择硬件、网络服务与应用。
 
-当前支持 `x86_64-linux`。基础包集为 `nixos-26.05`，部分应用通过 [nixpkgs-multiverse](https://github.com/fzakaria/nixpkgs-multiverse) 使用 unstable 二进制；输入的具体提交由 [flake.lock](flake.lock) 锁定。
+当前支持 `x86_64-linux`。基础包集为 `nixos-26.11`，部分应用通过 [nixpkgs-multiverse](https://github.com/fzakaria/nixpkgs-multiverse) 使用 unstable 二进制；输入的具体提交由 [flake.lock](flake.lock) 锁定。
+
+钉钉和百度网盘仍依赖 GTK2，百度网盘还需要 26.11 已移除的 gtkmm 2.4。两者的 FHS 运行环境使用单独锁定的 26.05 包集。
 
 ## 主机与功能
 
