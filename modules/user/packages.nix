@@ -41,6 +41,7 @@
     nvd
 
     codex
+    obsidian
 
     # Umbriel PipeWire window capture -> N150 H.264/UDP display stream
     obs-studio
