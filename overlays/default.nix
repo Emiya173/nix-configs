@@ -9,6 +9,7 @@ in
     baidunetdisk
     dingtalk
     harmonyos-sans
+    sable-desktop-bin
     spflashtool6
     xlog
     ;
