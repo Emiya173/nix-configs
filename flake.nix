@@ -26,20 +26,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia.url = "github:noctalia-dev/noctalia";
     umbriel = {
       url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "noctalia/nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole.url = "github:noctalia-dev/luciole";
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "noctalia/nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim = {
-      # 上游发布 nixos-26.11 分支后，可重新运行 bump-release.sh 26.11。
-      url = "github:nix-community/nixvim/main";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -85,8 +83,6 @@
           };
           modules = [
             ./hosts/${hostName}/configuration.nix
-            inputs.noctalia.nixosModules.default
-            inputs.umbriel.nixosModules.default
             inputs.luciole.nixosModules.default
             inputs.noctalia-greeter.nixosModules.default
             ./modules/user

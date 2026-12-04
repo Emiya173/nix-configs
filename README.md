@@ -76,7 +76,7 @@ extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=
 
 fast 包依赖上游二进制缓存，没有可供覆盖或从源码重建的 `drvPath`；索引缺失时直接报错，不会静默退回慢速求值。需要 `.override` 或完整派生时，应显式选择 Multiverse 的普通接口。首次使用需要下载固定哈希的索引，求值时也可能补齐缓存输出。QQ 的配方、源码哈希和更新脚本由 [nur/pkgs/qq](nur/pkgs/qq/) 维护，使用稳定依赖，系统 overlay 保留 Wayland 参数，不再为 QQ 下载 unstable 源码树；CachyOS 继续保留其独立工具链和缓存。
 
-Noctalia Shell、Umbriel、Luciole 和 Noctalia Greeter 通过各自的官方 flake 锁定。Luciole 负责目录和打开／保存对话框，Umbriel portal 提供屏幕共享。
+Noctalia Shell 和 Umbriel 使用 NixOS 26.11 自带的系统模块与软件包。Umbriel 的用户配置沿用上游 Hjem 模块；Luciole 和 Noctalia Greeter 使用各自的官方 flake。Luciole 负责目录和打开／保存对话框，Umbriel portal 提供屏幕共享。
 
 ### 修改入口
 

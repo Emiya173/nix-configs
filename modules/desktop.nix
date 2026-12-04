@@ -16,7 +16,10 @@ in
     recommendedServices.enable = true;
     systemd.enable = true;
   };
-  systemd.user.services.noctalia.unitConfig.ConditionUser = userName;
+  systemd.user.services.noctalia = {
+    unitConfig.ConditionUser = userName;
+    serviceConfig.Type = "notify";
+  };
   programs.luciole.enable = true;
   environment.etc."xdg/noctalia/config.toml".source = ./noctalia.toml;
 
@@ -50,7 +53,14 @@ in
       pkgs.xdg-desktop-portal-gtk
       config.programs.luciole.package
     ];
-    config.umbriel."org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+    # The per-session file also needs the fallback for screen sharing and other portals.
+    config.umbriel = {
+      default = [
+        "umbriel"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+    };
   };
 
   services.gnome.gnome-keyring.enable = true;
@@ -58,6 +68,7 @@ in
   security.pam.services.login.enableGnomeKeyring = true;
 
   environment.systemPackages = with pkgs; [
+    tomlplusplus # Headers for local Umbriel builds, previously installed by its upstream module.
     wl-clipboard
     wlr-randr
     nwg-look
