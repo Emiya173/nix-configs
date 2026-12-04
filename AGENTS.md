@@ -61,7 +61,7 @@ should explain constraints or non-obvious decisions, not restate the code.
 
 ## Testing Guidelines
 
-Subscription recovery and privacy tests live in `tests/test_subscription.py`.
+Workstation DAE configuration tests live in `tests/test_dae_config.py`.
 
 Finish all requested edits before running validation; avoid repeated checks
 during implementation. Every change must pass `./scripts/check.sh`, which is
