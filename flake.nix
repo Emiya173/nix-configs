@@ -8,7 +8,6 @@
     # 会一把改掉这里 + nixvim nixos-* 并更新 lock
     # (flake input url 必须是字面量,版本号没法在 Nix 层单点定义)
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-gtk2.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     # Selected unstable binaries come from the pinned store-path index.
     multiverse.url = "github:fzakaria/nixpkgs-multiverse";

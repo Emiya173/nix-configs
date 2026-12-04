@@ -4,7 +4,7 @@
 
 当前支持 `x86_64-linux`。基础包集为 `nixos-26.11`，部分应用通过 [nixpkgs-multiverse](https://github.com/fzakaria/nixpkgs-multiverse) 使用 unstable 二进制；输入的具体提交由 [flake.lock](flake.lock) 锁定。
 
-钉钉和百度网盘仍依赖 GTK2，百度网盘还需要 26.11 已移除的 gtkmm 2.4。两者的 FHS 运行环境使用单独锁定的 26.05 包集。
+钉钉和百度网盘的 FHS 运行环境均使用 26.11。钉钉主程序可以在没有系统 GTK2 的环境中打开窗口，随附的 `doctor` 诊断工具仍依赖 GTK2。百度网盘的原生引擎在登录前需要 GTK2 和 gtkmm 2.4。客户端从两个固定版本的 Debian 13 软件包提取四个共享库，放在自己的私有目录中，其余 C++ 运行库来自 26.11。
 
 ## 主机与功能
 
