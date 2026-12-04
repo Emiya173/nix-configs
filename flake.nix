@@ -109,10 +109,11 @@
     {
       packages.${system} = {
         inherit (pkgs) qq;
+        chatgpt-desktop = pkgs.callPackage ./packages/chatgpt-desktop.nix { };
         inherit (pkgs)
           codex
           baidunetdisk
-          chatgpt-desktop
+          chatgpt
           dingtalk
           dwproton-bin
           fastfetch

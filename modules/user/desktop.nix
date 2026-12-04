@@ -204,7 +204,7 @@ in
       typora
 
       # AI 桌面应用
-      chatgpt-desktop
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt-desktop
 
       # 通讯
       telegram-desktop

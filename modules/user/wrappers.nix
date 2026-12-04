@@ -163,10 +163,12 @@ let
           format = "{pretty-name} {version}";
         }
         {
-          type = "packages";
-          key = "          Packages";
+          type = "command";
+          key = "          Paths";
           keyColor = "38;5;1";
-          format = "{nix-all} (nix){?flatpak-all}, {flatpak-all} (flatpak){?}";
+          text = ''
+            ${config.nix.package}/bin/nix-store -qR /run/current-system | ${lib.getExe pkgs.gawk} 'END { print NR ? NR : "N/A" }'
+          '';
         }
         {
           type = "custom";

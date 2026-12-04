@@ -124,7 +124,7 @@ Fcitx5 默认选择 Rime，使用小鹤双拼、简体和锁定版本的雾凇�
 
 ## 自定义软件包
 
-可复用软件包、补丁和测试在 [nur/](nur/) 独立维护，通过本地 overlay 使用本仓库的稳定包集。主要包括 Codex CLI、QQ、百度网盘、钉钉、ChatGPT 桌面版、DW-Proton、UMU、Fastfetch、nix-tree 补丁和 xlog。
+本机的 Codex CLI、DW-Proton、UMU、nix-tree 和 ChatGPT 桌面版来自锁定的 nixpkgs。ChatGPT 的本地启动器保留 `codex-desktop` 入口，并读取 `~/.config/chatgpt-flags.conf` 中每行一个的参数。QQ、xlog、百度网盘和钉钉等软件包使用 [nur/](nur/) 中独立维护的配方。
 
 维护包通过 flake 的 `packages` 输出提供，可单独构建。NUR 的修改先在子模块提交和推送，再更新主仓库 gitlink；主仓库的 `nix flake update` 不会更新子模块。包说明与独立验证入口见 [nur/README.md](nur/README.md)。
 

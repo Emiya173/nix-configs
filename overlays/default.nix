@@ -19,8 +19,14 @@ let
     localsend = "1.18.0";
   };
 in
-nurPackages
-// {
+{
+  inherit (nurPackages)
+    antigravity-cli
+    harmonyos-sans
+    spflashtool6
+    xlog
+    ;
+
   baidunetdisk = nurPackages.baidunetdisk.override { inherit (gtk2Pkgs) buildFHSEnv; };
   dingtalk = nurPackages.dingtalk.override { inherit (gtk2Pkgs) buildFHSEnv; };
 
