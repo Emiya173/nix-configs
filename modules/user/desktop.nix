@@ -208,7 +208,6 @@ in
 
       # 通讯
       telegram-desktop
-      element-desktop
 
       # 图像/媒体
       imv # 默认图片查看器 (Luciole 双击 / xdg-open)
