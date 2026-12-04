@@ -9,9 +9,6 @@
     # (flake input url 必须是字面量,版本号没法在 Nix 层单点定义)
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # Selected unstable binaries come from the pinned store-path index.
-    multiverse.url = "github:fzakaria/nixpkgs-multiverse";
-
     # Keep its own pinned nixpkgs so kernel patches and binary cache stay aligned.
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
@@ -29,7 +26,10 @@
       url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    luciole.url = "github:noctalia-dev/luciole";
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,6 +38,7 @@
     nixvim = {
       url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "nix-cachyos-kernel/flake-parts";
     };
 
     nix-index-database = {
@@ -81,6 +82,7 @@
               ;
           };
           modules = [
+            ./modules
             ./hosts/${hostName}/configuration.nix
             inputs.luciole.nixosModules.default
             inputs.noctalia-greeter.nixosModules.default
@@ -90,16 +92,10 @@
           ];
         };
 
-      overlay = import ./overlays/default.nix {
-        inherit inputs;
-      };
-
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
-        overlays = [
-          overlay
-        ];
+        overlays = [ (import ./overlays/default.nix) ];
       };
       nixSources = builtins.filter (path: nixpkgs.lib.hasSuffix ".nix" (toString path)) (
         nixpkgs.lib.filesystem.listFilesRecursive ./.
@@ -167,7 +163,7 @@
         dae-config = pkgs.runCommand "check-dae-config" { } ''
           export PYTHONDONTWRITEBYTECODE=1
           export DAE_CONFIG_MODULE=${./scripts/prepare-dae-config.py}
-          export DAE_BIN=${pkgs.unstable.dae}/bin/dae
+          export DAE_BIN=${pkgs.dae}/bin/dae
           ${pkgs.python3}/bin/python3 ${./tests/test_dae_config.py}
           touch $out
         '';

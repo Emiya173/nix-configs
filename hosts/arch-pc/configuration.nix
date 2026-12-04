@@ -17,19 +17,6 @@ in
     ./hardware-configuration.nix
     ./user.nix
     ./win11.nix
-    ../../modules/boot.nix
-    ../../modules/network.nix
-    ../../modules/audio.nix
-    ../../modules/desktop.nix
-    ../../modules/input-method.nix
-    ../../modules/keyd.nix
-    ../../modules/fonts.nix
-    ../../modules/locale.nix
-    ../../modules/services.nix
-    ../../modules/users.nix
-    ../../modules/packages.nix
-    ../../modules/nix.nix
-    ../../modules/overlays.nix
     ../../modules/workstation/network.nix
   ];
   networking.hostName = hostName;
@@ -111,8 +98,6 @@ in
   services.udev.packages = [ pkgs.spflashtool6 ];
   programs.localsend = {
     enable = true;
-    # Reused Arch settings use schema v3; 1.17 expects boolean quick-save values.
-    package = pkgs.unstable.localsend;
     openFirewall = true;
   };
   virtualisation = {

@@ -6,7 +6,6 @@ cd "$(dirname "$0")/.."
 NIX_FLAGS=(--extra-experimental-features 'nix-command flakes')
 # Include new host modules before staging, without changing the Git index.
 FLAKE="path:$PWD"
-host=present-pc
 
 usage() {
   echo "Usage: $0 [eval|checks|packages [package ...]|system [present-pc|arch-pc]|all [present-pc|arch-pc]]" >&2
@@ -32,7 +31,7 @@ case "$mode" in
     ;;
   system|all)
     if (( $# > 1 )); then usage; exit 2; fi
-    host=${1-present-pc}
+    host=${1-$(hostname)}
     case "$host" in
       present-pc|arch-pc) ;;
       *) echo "Unknown host: $host" >&2; usage; exit 2 ;;
@@ -54,8 +53,6 @@ esac
 
 check_eval() {
   local -a eval_flags=("${NIX_FLAGS[@]}" --option allow-import-from-derivation false)
-  # Multiverse outputs may need substitution before flake check opens a
-  # read-only store.
   # One evaluator lets both hosts share the configured package set.
   echo "==> Evaluate complete hosts"
   nix "${eval_flags[@]}" eval --no-update-lock-file --json \

@@ -2,7 +2,7 @@
 
 使用 Flake、NixOS 模块、nix-wrapper-modules 和 Hjem 管理私人电脑与工作机，统一 **Umbriel + Noctalia Shell** 桌面、中文输入、终端和开发工具，并按主机选择硬件、网络服务与应用。
 
-当前支持 `x86_64-linux`。基础包集为 `nixos-26.11`，部分应用通过 [nixpkgs-multiverse](https://github.com/fzakaria/nixpkgs-multiverse) 使用 unstable 二进制；输入的具体提交由 [flake.lock](flake.lock) 锁定。
+当前支持 `x86_64-linux`。基础包集为 `nixos-26.11`，输入的具体提交由 [flake.lock](flake.lock) 锁定。
 
 钉钉和百度网盘的 FHS 运行环境均使用 26.11。钉钉主程序可以在没有系统 GTK2 的环境中打开窗口，随附的 `doctor` 诊断工具仍依赖 GTK2。百度网盘的原生引擎在登录前需要 GTK2 和 gtkmm 2.4。客户端从两个固定版本的 Debian 13 软件包提取四个共享库，放在自己的私有目录中，其余 C++ 运行库来自 26.11。
 
@@ -60,9 +60,9 @@ extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=
 ├── modules/
 │   ├── user/                   # 共享用户环境，入口为 default.nix
 │   └── workstation/            # 工作机网络及 DAE 服务
-├── overlays/                   # 包集覆盖和 Multiverse 精选包入口
+├── overlays/                   # 本地 NUR 软件包和包集覆盖
 ├── nur/                        # 独立 Git submodule：软件包、补丁与测试
-├── packages/                   # 系统专用订阅中继和工作脚本
+├── packages/                   # 系统专用启动器和工作脚本
 ├── assets/                     # 静态资源
 ├── scripts/                    # 验证和维护工具
 └── tests/                      # 自动化测试
@@ -72,9 +72,7 @@ extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=
 
 配置优先使用原生 NixOS 模块；Kitty、Fastfetch 和 btop 使用 nix-wrapper-modules；Hjem 管理剩余固定位置的文件链接。Noctalia 设置、GTK CSS、Qt 配色和 Kitty 动态主题保持可写。个人 Git identity 位于用户配置中，共享行为由 [modules/user/git.nix](modules/user/git.nix) 管理。
 
-稳定包集在 flake 中配置一次，由两台主机、Nixvim、检查和开发环境共享。[overlays/default.nix](overlays/default.nix) 中的 `pkgs.unstable` 只提供 Atuin、DAE、Hysteria 和 LocalSend，使用 Multiverse 的 `fast.version` 直接引用缓存输出，避免求值整套 unstable，也不用解析完整的修订历史。`unstableVersions` 固定这些包的版本；更新 `multiverse` 输入只更新索引，同版本的缓存构建可能随之变化。升级应用时，修改对应版本并运行 `./scripts/check.sh`。
-
-fast 包依赖上游二进制缓存，没有可供覆盖或从源码重建的 `drvPath`；索引缺失时直接报错，不会静默退回慢速求值。需要 `.override` 或完整派生时，应显式选择 Multiverse 的普通接口。首次使用需要下载固定哈希的索引，求值时也可能补齐缓存输出。QQ 的配方、源码哈希和更新脚本由 [nur/pkgs/qq](nur/pkgs/qq/) 维护，使用稳定依赖，系统 overlay 保留 Wayland 参数，不再为 QQ 下载 unstable 源码树；CachyOS 继续保留其独立工具链和缓存。
+两台主机共用 [modules/default.nix](modules/default.nix) 中的系统模块。Atuin、DAE、Hysteria 和 LocalSend 直接取自锁定的稳定包集。QQ 的配方、源码哈希和更新脚本由 [nur/pkgs/qq](nur/pkgs/qq/) 维护，使用稳定依赖，系统 overlay 保留 Wayland 参数，不再为 QQ 下载 unstable 源码树；CachyOS 继续保留其独立工具链和缓存。
 
 Noctalia Shell 和 Umbriel 使用 NixOS 26.11 自带的系统模块与软件包。Umbriel 的用户配置沿用上游 Hjem 模块；Luciole 和 Noctalia Greeter 使用各自的官方 flake。Luciole 负责目录和打开／保存对话框，Umbriel portal 提供屏幕共享。
 
@@ -116,7 +114,7 @@ Fcitx5 默认选择 Rime，使用小鹤双拼、简体和锁定版本的雾凇�
 | `./scripts/check.sh` | 在同一求值进程中检查两台主机的完整配置，再检查 flake 输出，不构建系统 |
 | `./scripts/check.sh checks` | 构建格式、脚本及自动化测试检查 |
 | `./scripts/check.sh packages [包名…]` | 构建全部或指定维护包 |
-| `./scripts/check.sh system <hostname>` | 构建指定主机的完整系统，不激活 |
+| `./scripts/check.sh system [hostname]` | 构建指定主机的完整系统，省略主机名时使用本机，不激活 |
 | `nix flake update [输入名]` | 更新全部或指定输入的锁定版本 |
 | `nix develop` | 进入包含 nixfmt、ShellCheck 的仓库维护环境 |
 

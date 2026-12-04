@@ -26,7 +26,6 @@ in
 {
   services.dae = {
     enable = true;
-    package = pkgs.unstable.dae;
     configFile = "/etc/dae/config.dae";
     # The original config disables automatic firewall rules. Keep the native
     # module's TProxy opening; tproxy_port_protect remains in the private config.

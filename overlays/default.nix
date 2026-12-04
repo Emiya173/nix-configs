@@ -1,18 +1,7 @@
-{ inputs }:
-
 final: prev:
 
 let
-  inherit (prev.stdenv.hostPlatform) system;
-  multiverse = inputs.multiverse.multiverse.${system};
   nurPackages = import ../nur/overlay.nix final prev;
-  # Exact versions avoid parsing the revision history required by fast.at.
-  unstableVersions = {
-    atuin = "18.23.0";
-    dae = "2.1.1";
-    hysteria = "2.13.0";
-    localsend = "1.18.0";
-  };
 in
 {
   inherit (nurPackages)
@@ -38,21 +27,4 @@ in
   blender = prev.blender.override {
     rocmSupport = true;
   };
-
-  # NTFS3 mounts need no NTFS-3G tools; both packages only add them to PATH.
-  os-prober = prev.os-prober.override { ntfs3g = null; };
-  udisks = prev.udisks.override { ntfs3g = null; };
-
-  unstable = builtins.mapAttrs (
-    name: version:
-    multiverse.fast.version name version
-    // {
-      # fast packages omit metadata; NixOS modules need these fields for getExe
-      # and module maintainers, without forcing the real derivation via .eval.
-      meta = {
-        mainProgram = if name == "localsend" then "localsend_app" else name;
-        maintainers = [ ];
-      };
-    }
-  ) unstableVersions;
 }

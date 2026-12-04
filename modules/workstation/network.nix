@@ -98,7 +98,7 @@ in
         via "$gateway" dev enp1s0 mtu 1500
     '';
     serviceConfig = {
-      ExecStart = "${lib.getExe pkgs.unstable.hysteria} client -c /etc/hysteria/client.yaml";
+      ExecStart = "${lib.getExe pkgs.hysteria} client -c /etc/hysteria/client.yaml";
       Restart = "on-failure";
       RestartSec = 5;
       LimitNOFILE = 65536;
@@ -145,6 +145,6 @@ in
   # /run/NetworkManager profiles (old wg0, Docker bridges and loopback).
   environment.systemPackages = [
     pkgs.docker-compose
-    pkgs.unstable.hysteria
+    pkgs.hysteria
   ];
 }

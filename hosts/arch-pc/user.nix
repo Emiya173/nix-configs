@@ -40,7 +40,6 @@ in
     bcompare
     dingtalk
     wemeet
-    config.programs.localsend.package
     libarchive
     rename
     android-tools
@@ -73,8 +72,6 @@ in
       fish_add_path --prepend "${pkgs.android-tools}/bin"
     '';
   };
-  # The reused history database has migrations newer than stable Atuin supports.
-  programs.atuin.package = pkgs.unstable.atuin;
   programs.yazi.settings.yazi.opener.xlog = [
     {
       run = ''for file in %s; do xlog -- "$file" || exit; done'';
